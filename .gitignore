@@ -1,0 +1,99 @@
+# This .gitignore file should be placed at the root of your Unity project directory
+# Get latest from httpsgithub.comgithubgitignoreblobmainUnity.gitignore
+
+# Unity generated folders
+[Ll]ibrary
+[Tt]emp
+[Oo]bj
+[Bb]uild
+[Bb]uilds
+[Ll]ogs
+[Uu]ser[Ss]ettings
+
+# Memory & recordings
+[Mm]emoryCaptures
+[Rr]ecordings
+
+# Asset Store tools (optional)
+# [Aa]ssetsAssetStoreTools
+
+# JetBrains Rider
+[Aa]ssetsPluginsEditorJetBrains
+.DotSettings.user
+
+# Visual Studio  IDE
+.vs
+.gradle
+.consulo
+.csproj
+.unityproj
+.sln
+.slnx
+.suo
+.tmp
+.user
+.userprefs
+.pidb
+.booproj
+.svd
+.pdb
+.mdb
+.opendb
+.VC.db
+
+# Unity meta files (auto-generated)
+.pidb.meta
+.pdb.meta
+.mdb.meta
+
+# Crash reports
+sysinfo.txt
+mono_crash.
+
+# Builds
+_BackUpThisFolder_ButDontShipItWithYourGame
+_BurstDebugInformation_DoNotShip
+.apk
+.aab
+.obb
+.unitypackage
+.app
+
+# Crashlytics
+crashlytics-build.properties
+
+# Blender backups
+[Aa]ssets.blend1
+[Aa]ssets.blend1.meta
+
+# TouchDesigner cache
+[Aa]ssetsTDImportCache
+[Aa]ssetsTDImportCache.meta
+
+# Unity Crash Recovery
+[Aa]ssets_Recovery
+[Aa]ssets_Recovery.meta
+
+# Addressables
+[Aa]ssetsAddressableAssetsDataaddressables_content_state.bin
+[Aa]ssetsAddressableAssetsDataaddressables_content_state.bin.meta
+[Aa]ssetsAddressableAssetsDatalink.xml
+[Aa]ssetsAddressableAssetsDatalink.xml.meta
+[Aa]ssetsAddressables_Temp
+[Aa]ssetsAddressables_Temp.meta
+[Aa]ssetsStreamingAssetsaa
+[Aa]ssetsStreamingAssetsaa.meta
+ServerData
+
+# EDM4U
+[Aa]ssetsGeneratedLocalRepo
+[Aa]ssetsGeneratedLocalRepo.meta
+
+# Android Gradle
+[Aa]ssetsPluginsAndroid.gradle.backup
+[Aa]ssetsPluginsAndroidlocal.properties
+
+# Test Framework
+[Aa]ssetsResourcesPerformanceTestRunInfo.json
+[Aa]ssetsResourcesPerformanceTestRunInfo.json.meta
+[Aa]ssetsResourcesPerformanceTestRunSettings.json
