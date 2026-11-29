@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class movement : MonoBehaviour
@@ -8,12 +10,16 @@ public class movement : MonoBehaviour
     //Reference to Camera
     public Camera mainCamera;
 
+    private Vector3 cameraPosition;
+
 
     //Reference to Player Rigidbody
     private Rigidbody rb;
 
     //Reference to Ground Check Game Object
     public GameObject groundCheck;
+
+    public GameObject roofCheck;
 
 
     public LayerMask groundLayer;
@@ -28,13 +34,22 @@ public class movement : MonoBehaviour
 
     [Header("Movement Modifiers")]
     [SerializeField] private float slideForce;
+    [SerializeField] private float slideCooldown;
+    [SerializeField] private float slideStandUpRate;
+    [SerializeField] private float slideHeight;
+    [SerializeField] private float normalHeight;
     [SerializeField] private float jumpStrength;
     [SerializeField] private float moveSpeed;
     [SerializeField] private float acceleration;
     [SerializeField] private float deceleration;
     [SerializeField] private float jumpCooldown;
+    [SerializeField] private float sphereCastSize;
     private float jumpCooldownTimer = 0f;
     private bool isGrounded;
+    private bool canSlide = true;
+    private bool isSliding;
+    private bool underRoof = false;
+    Vector3 moveDirection;
 
 
 
@@ -56,6 +71,8 @@ public class movement : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
 
+        
+
 
 
     }
@@ -63,11 +80,7 @@ public class movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-
-
-
-
+       
 
         //Apply Sensitivity
         float mouseX = lookInput.x * mouseSensitivity;
@@ -97,11 +110,13 @@ public class movement : MonoBehaviour
         }
         else
         {
-            isGrounded = Physics.CheckSphere(groundCheck.transform.position, 0.3f, groundLayer);
+            isGrounded = Physics.CheckSphere(groundCheck.transform.position, sphereCastSize, groundLayer);
         }
 
+        underRoof = Physics.CheckSphere(roofCheck.transform.position, sphereCastSize, groundLayer);
 
-        Vector3 moveDirection = (transform.forward * moveInput.y) + (transform.right * moveInput.x);
+
+        moveDirection = (transform.forward * moveInput.y) + (transform.right * moveInput.x);
         Vector3 targetVelocity = moveDirection * moveSpeed;
 
         float rate = moveInput.magnitude > 0.01f ? acceleration : deceleration;
@@ -111,8 +126,45 @@ public class movement : MonoBehaviour
 
 
 
+        if (!isSliding)
+        {
+            rb.linearVelocity = new Vector3(nextHorizontal.x, rb.linearVelocity.y, nextHorizontal.z);
 
-        rb.linearVelocity = new Vector3(nextHorizontal.x, rb.linearVelocity.y, nextHorizontal.z);
+        }
+
+        if (isSliding)
+        {
+
+
+            transform.localScale = Vector3.MoveTowards(transform.localScale, new Vector3(transform.localScale.x, slideHeight, transform.localScale.z), slideStandUpRate * Time.fixedDeltaTime);
+
+
+        }
+        else if(!underRoof)
+        {
+
+            transform.localScale = Vector3.MoveTowards(transform.localScale, new Vector3(transform.localScale.x, normalHeight, transform.localScale.z), slideStandUpRate * Time.fixedDeltaTime);
+
+        }
+
+
+    }
+
+
+
+
+    public IEnumerator Slide()
+    {
+        isSliding = true;
+        canSlide = false;
+       // rb.AddForce(transform.forward * slideForce, ForceMode.Impulse);
+       
+    rb.AddForce(moveDirection * slideForce, ForceMode.Impulse);
+        yield return new WaitForSeconds(slideCooldown);
+        canSlide = true;
+        isSliding = false;
+
+
     }
 
 
@@ -138,16 +190,33 @@ public class movement : MonoBehaviour
     public void HandleJump(InputAction.CallbackContext context)
     {
 
-        if (context.performed && isGrounded && jumpCooldownTimer <= 0f)
+        if (context.performed && isGrounded && jumpCooldownTimer <= 0f && !underRoof)
         {
+
             isGrounded = false;
-               jumpCooldownTimer = jumpCooldown;
+            jumpCooldownTimer = jumpCooldown;
+            isSliding = false;
+
 
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
             rb.AddForce(Vector3.up * jumpStrength, ForceMode.Impulse);
-        
-        
+
+
         }
+    }
+
+
+
+    public void HandleSlide(InputAction.CallbackContext context)
+    {
+
+        if (context.performed && isGrounded && canSlide && !underRoof)
+        {
+            StartCoroutine(Slide());
+        }
+
+
+
     }
 
 
