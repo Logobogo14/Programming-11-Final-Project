@@ -41,6 +41,7 @@ public class movement : MonoBehaviour
     [SerializeField] private float slideHeight;
     [SerializeField] private float normalHeight;
     [SerializeField] private float jumpStrength;
+    [SerializeField] private float fallMultiplier;
     [SerializeField] private float moveSpeed;
     [SerializeField] private float acceleration;
     [SerializeField] private float deceleration;
@@ -82,7 +83,7 @@ public class movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       
+
 
         //Apply Sensitivity
         float mouseX = lookInput.x * mouseSensitivity;
@@ -142,11 +143,21 @@ public class movement : MonoBehaviour
 
 
         }
-        else if(!underRoof)
+        else if (!underRoof)
         {
 
             transform.localScale = Vector3.MoveTowards(transform.localScale, new Vector3(transform.localScale.x, normalHeight, transform.localScale.z), slideStandUpRate * Time.fixedDeltaTime);
 
+        }
+
+
+
+
+
+
+        if (rb.linearVelocity.y < 0f)
+        {
+            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1f), ForceMode.Acceleration);
         }
 
 
@@ -159,9 +170,9 @@ public class movement : MonoBehaviour
     {
         isSliding = true;
         canSlide = false;
-       // rb.AddForce(transform.forward * slideForce, ForceMode.Impulse);
-       
-    rb.AddForce(moveDirection * slideForce, ForceMode.Impulse);
+        // rb.AddForce(transform.forward * slideForce, ForceMode.Impulse);
+
+        rb.AddForce(moveDirection * slideForce, ForceMode.Impulse);
         yield return new WaitForSeconds(slideCooldown);
         canSlide = true;
         isSliding = false;
