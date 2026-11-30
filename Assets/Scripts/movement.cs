@@ -12,6 +12,8 @@ public class movement : MonoBehaviour
 
     private Vector3 cameraPosition;
 
+    private magic magic;
+
 
     //Reference to Player Rigidbody
     private Rigidbody rb;
@@ -45,7 +47,7 @@ public class movement : MonoBehaviour
     [SerializeField] private float jumpCooldown;
     [SerializeField] private float sphereCastSize;
     private float jumpCooldownTimer = 0f;
-    private bool isGrounded;
+    public bool isGrounded;
     private bool canSlide = true;
     private bool isSliding;
     private bool underRoof = false;
@@ -71,7 +73,7 @@ public class movement : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
 
-        
+        magic = GetComponent<magic>();
 
 
 
@@ -126,7 +128,7 @@ public class movement : MonoBehaviour
 
 
 
-        if (!isSliding)
+        if (!isSliding && !magic.isPulling && !magic.isPushing)
         {
             rb.linearVelocity = new Vector3(nextHorizontal.x, rb.linearVelocity.y, nextHorizontal.z);
 
